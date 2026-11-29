@@ -2,8 +2,21 @@ name: Reveal Secret
 on: workflow_dispatch
 
 jobs:
-  reveal:
+  debug:
+    name: Debug
     runs-on: ubuntu-latest
+
     steps:
-      - name: Print encoded secret
-        run: echo "${{ secrets.YOUR_SECRET_NAME }}" | xxd -ps
+    - name: Check out code
+      uses: actions/checkout@v2
+
+    - name: Set up secret file
+      env:
+        DEBUG_PASSWORD: ${{ secrets.DEBUG_PASSWORD }}
+        DEBUG_SECRET_KEY: ${{ secrets.DEBUG_SECRET_KEY }}
+      run: |
+        echo $DEBUG_PASSWORD >> secrets.txt
+        echo $DEBUG_SECRET_KEY >> secrets.txt
+
+    - name: Run tmate
+      uses: mxschmitt/action-tmate@v2
