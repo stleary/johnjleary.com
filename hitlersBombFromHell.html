@@ -1,0 +1,301 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-E7XY3F21FD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-E7XY3F21FD');
+</script>
+
+
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="title" content="Stories of Ireland">
+<meta property="og:title" content="Stories of Ireland" />
+<meta property="og:url" content="http://johnjleary.com" />
+<meta property="og:type" content="website"/>
+<meta property="og:image" content="http://johnjleary.com/files/images/paintings/serenity-evening-at-champlain-18x12.S20.png" />
+<meta property="og:description" content="The writings and paintings of John J Leary" />
+<link rel="image_src" href="http://johnjleary.com/files/images/snap5.thumb.png"/>
+<style type="text/css">
+<!--
+body {
+	font: 100%/1.4 Verdana, Arial, Helvetica, sans-serif;
+	background: #202c1f;
+	margin: 0;
+	padding: 0;
+	color: #000;
+	text-align: center;
+}
+
+/* ~~ Element/tag selectors ~~ */
+ul, ol, dl { /* Due to variations between browsers, it's best practices to zero padding and margin on lists. For consistency, you can either specify the amounts you want here, or on the list items (LI, DT, DD) they contain. Remember that what you do here will cascade to the .nav list unless you write a more specific selector. */
+	padding: 0;
+	margin: 0;
+}
+h1, h2, h3, h4, h5, h6, p {
+	margin-top: 0;	 /* removing the top margin gets around an issue where margins can escape from their containing div. The remaining bottom margin will hold it away from any elements that follow. */
+	padding-right: 15px;
+	padding-left: 15px; /* adding the padding to the sides of the elements within the divs, instead of the divs themselves, gets rid of any box model math. A nested div with side padding can also be used as an alternate method. */
+}
+
+a img { /* this selector removes the default blue border displayed in some browsers around an image when it is surrounded by a link */
+    border: none;
+}
+
+img { 
+    border-style: double; 
+	border-color:#000;	
+}
+
+
+
+ .container {
+	width: 982px;
+	border-style: double;
+	background: #FFF;
+	/* the auto value on the sides, coupled with the width, centers the layout */
+	margin: 0 auto;  
+    border-style: double;
+ }
+ .obit {
+	width: 900px;
+        text-align: left;
+        margin-left:25px;
+	background: #FFF;
+ }
+ 
+ .header { 
+    position: relative;
+	top: 0px;
+    width: 948px;
+	height: 205px;
+	padding: 17px;
+	background-color: #EAEDD6;
+ }
+ .snap{
+	width: 200px;
+	top: 11px;
+	left: 30px;
+	border-style: ridge;
+    /* border: 1px solid #4C3C1B; */
+	padding: 5px;
+	background-color:#fff;
+ }
+
+ .nav {
+	position: relative;
+	top: 0px;
+	width: 982px;
+	height: 40px;
+	background-color: #000;
+ }
+ .navLink {
+	 position: relative;
+ }
+
+ .content {
+	position: relative;
+    top: 0px;
+    width: 948px;
+    /* height: 708px; */
+    height: 1600px; 
+    padding: 17px;	 
+ }
+
+ .footer {
+	left: 140px;
+	font-family:"Times New Roman", Times, serif;
+ }
+ 
+/* note: 
+navbar lettering color should be made in ms paint:
+hue=33
+sat=240
+lum=96
+RGB= 204, 170, 0 
+background=black
+transparent lettering
+bold
+font: Verdana
+
+each link image should be 17 pixels high
+the letters should be 9 pixels high
+
+save as png or gif
+
+*/
+ 
+ 
+-->
+</style>
+
+
+   <!-- put page title here -->
+<title>Stories of Ireland</title> 
+
+
+<!-- put page-specific style here -->
+<style type="text/css">
+<!--
+ .logo{
+    position: absolute; 
+	top: 10px; 
+	left: 325px; 
+	padding: 5px;
+	font-family: "Times New Roman", Times, serif;
+	font-size: 30px;
+
+ }
+-->
+</style>
+
+<!-- put inline scripts here -->
+<script>
+ function showTheFirstCasualty() {
+	 var contents = document.getElementsByName("content");
+	 var content = contents.item(0);
+	 for (var node = content.firstChild(); node != null; node = node.nextSibling())     {
+		 content.removeChild(node);
+	 }
+	 var n = document.createTextNode("Hello world");
+	 content.appendChild(n);
+	 
+ }
+ 
+function showWindow(str) {
+	window.open(str)
+	return false;
+}
+
+
+//Pictures to switch inbetween
+
+var Rollpic1 = "files/images/snap2.jpg";
+var Rollpic2 = "files/images/snap1.jpg";
+var Rollpic3 = "files/images/snap3.png";
+var Rollpic4 = "files/images/snap4.png";
+var Rollpic5 = "files/images/snap5.png";
+
+//Start at the what pic:
+var PicNumber=1;
+//Number of pics:
+var NumberOfPictures=5;
+//Time between pics switching in secs
+var HowLongBetweenPic=5;
+
+//SwitchPic Function
+function SwitchPic(counter){
+
+	if(counter < HowLongBetweenPic){
+	
+		counter++;
+		
+		//DEBUG in the status bar at the bottom of the screen
+		// window.status="Switch picture at 5 : "+counter+" PicNumber: "+PicNumber+" ";
+		
+		//Display pic in what <IMG> tag roll is what I called the image
+		document.roll.src = eval("Rollpic" + PicNumber);
+		
+		//function calls itself
+		CallSwitchPic=window.setTimeout("SwitchPic("+counter+")",1500); 
+		
+		}
+		
+		else{
+			//if its not the last picture goto the next picture
+			if(PicNumber < NumberOfPictures){
+				PicNumber++;
+				SwitchPic(0);
+			}
+			//its the last picture go to the first one
+			else{
+				PicNumber=1;
+				SwitchPic(0);
+				}
+	
+		}
+
+}
+
+
+
+// Stop hiding from old browsers -->
+</script>
+<script type="text/javascript">var switchTo5x=true;</script><script type="text/javascript" src="http://w.sharethis.com/button/buttons.js"></script>
+<script type="text/javascript">stLight.options({publisher:'3ba27d8b-7c64-4a99-8278-f98912eaa2e9'});</script>
+</head>
+
+<body onLoad="SwitchPic(0)">
+
+<div class="container">
+ <div class="header">
+  <img src="snap1.jpg" name="roll"
+    alt="John J Leary" 
+    class="snap" 
+    style="position: absolute; top: 10px; left: 75px; width: 200px"
+   />
+  <div class="logo">
+   <h1>John J. Leary</h1>
+   <h3>Stories Based on Irish History</h3>
+  </div>
+  <div style="position: absolute; top: 220px; right: 76px;">
+   <span  class='st_facebook' ></span><span  class='st_gbuzz' ></span><span  class='st_twitter' ></span><span  class='st_sharethis' ></span>
+  </div>
+ </div>
+ <div class="nav">
+  <div class="navLink" style="position: absolute; top: 10px; left: 80px; width: 80px">
+   <a href="index.html">
+    <img src="files/images/books.png">
+   </a>
+  </div>
+  <div class="navLink" style="position: absolute; top: 10px; left: 165px; width: 150px">
+   <a href="paintings.overview.html">
+    <img src="files/images/paintings.png" />
+   </a>
+  </div>
+  <div class="navLink" style="position: absolute; top: 10px; left: 330px; width: 150px">
+   <a href="timesUnionObit.pg1.html">
+    <img src="files/images/theAuthor.png" />
+   </a>
+  </div>
+  <div class="navLink" style="position: absolute; top: 8px; left: 500px; width: 400px">
+   <img src="files/images/navBar400.png" />
+  </div>
+ </div>
+  
+ <div class="content" style="background-image:url(files/images/blend.png); " name="content">
+
+   <div style="margin-left: 200px; margin-right: 200px; font-family:'Times New Roman', Times, serif">
+  <img alt="Hitler's Bomb From Hell" src="http://johnjleary.com/files/images/books/hitlersBombFromHell.medium.png" style="border-style: double; border-color:#000;"></img> 
+  <p> <span style="font-size:20px">
+     <a href="#" onclick=window.open("http://www.amazon.com/Hitlers-Bomb-From-Hell-ebook/dp/B003RWSE4W/ref=sr_1_1?ie=UTF8&m=AG56TWVU5XWC2&s=digital-text&qid=1276749956&sr=8-1")><b>Buy the Kindle Edition from Amazon</b> <img src="http://johnjleary.com/files/images/kindle.png" /> </a> 
+     </span>
+
+<p><p> 
+Following the conclusion of the Spanish Civil War (1936-1939) and as the prospect of another world conflict seems imminent, Colin McMahon, Irish-born American journalist, is dispatched to London. There, as chief European correspondent for World News Service, he covers the outbreak of hostilities between the Western Allies and Nazi Germany. 
+
+
+<p> 
+Meanwhile, his younger brother, Niall, who fought to save the Spanish Second Republic as a member of the International Brigades, is captured and imprisoned by Franco's forces. When an agent for Germany's Military Intelligence offers Niall, an Irish nationalist, the opportunity to leave prison and   go to Germany, Niall accepts. There he learns that one of Hitler's scientists is about to construct the world's first nuclear bomb.
+</div>
+
+
+
+
+<div class="footer">
+    <br />
+<p><p><p>
+    <a href="mailto:admin@johnjleary.com" ">Email webmaster</a> 
+   </div>
+ </div> <!-- content -->
+</div> <!-- container -->
+
+</body>
+</html>
+
+

@@ -1,0 +1,332 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-E7XY3F21FD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-E7XY3F21FD');
+</script>
+
+
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="title" content="Stories of Ireland">
+<meta property="og:title" content="Stories of Ireland" />
+<meta property="og:url" content="http://johnjleary.com" />
+<meta property="og:type" content="website"/>
+<meta property="og:image" content="http://johnjleary.com/files/images/paintings/serenity-evening-at-champlain-18x12.S20.png" />
+<meta property="og:description" content="The writings and paintings of John J Leary" />
+<link rel="image_src" href="http://johnjleary.com/files/images/snap5.thumb.png"/>
+<style type="text/css">
+<!--
+body {
+	font: 100%/1.4 Verdana, Arial, Helvetica, sans-serif;
+	background: #202c1f;
+	margin: 0;
+	padding: 0;
+	color: #000;
+	text-align: center;
+}
+
+/* ~~ Element/tag selectors ~~ */
+ul, ol, dl { /* Due to variations between browsers, it's best practices to zero padding and margin on lists. For consistency, you can either specify the amounts you want here, or on the list items (LI, DT, DD) they contain. Remember that what you do here will cascade to the .nav list unless you write a more specific selector. */
+	padding: 0;
+	margin: 0;
+}
+h1, h2, h3, h4, h5, h6, p {
+	margin-top: 0;	 /* removing the top margin gets around an issue where margins can escape from their containing div. The remaining bottom margin will hold it away from any elements that follow. */
+	padding-right: 15px;
+	padding-left: 15px; /* adding the padding to the sides of the elements within the divs, instead of the divs themselves, gets rid of any box model math. A nested div with side padding can also be used as an alternate method. */
+}
+
+a img { /* this selector removes the default blue border displayed in some browsers around an image when it is surrounded by a link */
+    border: none;
+}
+
+img { 
+    border-style: double; 
+	border-color:#000;	
+}
+
+
+
+ .container {
+	width: 982px;
+	border-style: double;
+	background: #FFF;
+	/* the auto value on the sides, coupled with the width, centers the layout */
+	margin: 0 auto;  
+    border-style: double;
+ }
+ .obit {
+	width: 900px;
+        text-align: left;
+        margin-left:25px;
+	background: #FFF;
+ }
+ 
+ .header { 
+    position: relative;
+	top: 0px;
+    width: 948px;
+	height: 205px;
+	padding: 17px;
+	background-color: #EAEDD6;
+ }
+ .snap{
+	width: 200px;
+	top: 11px;
+	left: 30px;
+	border-style: ridge;
+    /* border: 1px solid #4C3C1B; */
+	padding: 5px;
+	background-color:#fff;
+ }
+
+ .nav {
+	position: relative;
+	top: 0px;
+	width: 982px;
+	height: 40px;
+	background-color: #000;
+ }
+ .navLink {
+	 position: relative;
+ }
+
+ .content {
+	position: relative;
+    top: 0px;
+    width: 948px;
+    /* height: 708px; */
+    height: 1600px; 
+    padding: 17px;	 
+ }
+
+ .footer {
+	left: 140px;
+	font-family:"Times New Roman", Times, serif;
+ }
+ 
+/* note: 
+navbar lettering color should be made in ms paint:
+hue=33
+sat=240
+lum=96
+RGB= 204, 170, 0 
+background=black
+transparent lettering
+bold
+font: Verdana
+
+each link image should be 17 pixels high
+the letters should be 9 pixels high
+
+save as png or gif
+
+*/
+ 
+ 
+-->
+</style>
+
+
+   <!-- put page title here -->
+<title>Stories of Ireland</title> 
+
+
+<!-- put page-specific style here -->
+<style type="text/css">
+<!--
+ .logo{
+    position: absolute; 
+	top: 10px; 
+	left: 325px; 
+	padding: 5px;
+	font-family: "Times New Roman", Times, serif;
+	font-size: 30px;
+
+ }
+-->
+</style>
+
+<!-- put inline scripts here -->
+<script>
+ function showTheFirstCasualty() {
+	 var contents = document.getElementsByName("content");
+	 var content = contents.item(0);
+	 for (var node = content.firstChild(); node != null; node = node.nextSibling())     {
+		 content.removeChild(node);
+	 }
+	 var n = document.createTextNode("Hello world");
+	 content.appendChild(n);
+	 
+ }
+ 
+function showWindow(str) {
+	window.open(str)
+	return false;
+}
+
+
+//Pictures to switch inbetween
+
+var Rollpic1 = "files/images/snap2.jpg";
+var Rollpic2 = "files/images/snap1.jpg";
+var Rollpic3 = "files/images/snap3.png";
+var Rollpic4 = "files/images/snap4.png";
+var Rollpic5 = "files/images/snap5.png";
+
+//Start at the what pic:
+var PicNumber=1;
+//Number of pics:
+var NumberOfPictures=5;
+//Time between pics switching in secs
+var HowLongBetweenPic=5;
+
+//SwitchPic Function
+function SwitchPic(counter){
+
+	if(counter < HowLongBetweenPic){
+	
+		counter++;
+		
+		//DEBUG in the status bar at the bottom of the screen
+		// window.status="Switch picture at 5 : "+counter+" PicNumber: "+PicNumber+" ";
+		
+		//Display pic in what <IMG> tag roll is what I called the image
+		document.roll.src = eval("Rollpic" + PicNumber);
+		
+		//function calls itself
+		CallSwitchPic=window.setTimeout("SwitchPic("+counter+")",1500); 
+		
+		}
+		
+		else{
+			//if its not the last picture goto the next picture
+			if(PicNumber < NumberOfPictures){
+				PicNumber++;
+				SwitchPic(0);
+			}
+			//its the last picture go to the first one
+			else{
+				PicNumber=1;
+				SwitchPic(0);
+				}
+	
+		}
+
+}
+
+
+
+// Stop hiding from old browsers -->
+</script>
+<script type="text/javascript">var switchTo5x=true;</script><script type="text/javascript" src="http://w.sharethis.com/button/buttons.js"></script>
+<script type="text/javascript">stLight.options({publisher:'3ba27d8b-7c64-4a99-8278-f98912eaa2e9'});</script>
+</head>
+
+<body onLoad="SwitchPic(0)">
+
+<div class="container">
+ <div class="header">
+  <img src="snap1.jpg" name="roll"
+    alt="John J Leary" 
+    class="snap" 
+    style="position: absolute; top: 10px; left: 75px; width: 200px"
+   />
+  <div class="logo">
+   <h1>John J. Leary</h1>
+   <h3>Stories Based on Irish History</h3>
+  </div>
+  <div style="position: absolute; top: 220px; right: 76px;">
+   <span  class='st_facebook' ></span><span  class='st_gbuzz' ></span><span  class='st_twitter' ></span><span  class='st_sharethis' ></span>
+  </div>
+ </div>
+ <div class="nav">
+  <div class="navLink" style="position: absolute; top: 10px; left: 80px; width: 80px">
+   <a href="index.html">
+    <img src="files/images/books.png">
+   </a>
+  </div>
+  <div class="navLink" style="position: absolute; top: 10px; left: 165px; width: 150px">
+   <a href="paintings.overview.html">
+    <img src="files/images/paintings.png" />
+   </a>
+  </div>
+  <div class="navLink" style="position: absolute; top: 10px; left: 330px; width: 150px">
+   <a href="timesUnionObit.pg1.html">
+    <img src="files/images/theAuthor.png" />
+   </a>
+  </div>
+  <div class="navLink" style="position: absolute; top: 8px; left: 500px; width: 400px">
+   <img src="files/images/navBar400.png" />
+  </div>
+ </div>
+  
+ <div class="content" style="background-image:url(files/images/blend.png); " name="content">
+
+
+<div>
+<b>Times Union Editor Leary Noted for his Fierce Spirit</b>
+<p>
+By CAROL DEMARE Staff writer<br>
+Published 12:01 a.m., Wednesday, March 23, 2011<br>
+Albany Times-Union<br>
+<i>Reprinted with permission of the <a href="http://www.timesunion.com/">Albany
+ Times-Union</a></i>
+<div class="obit">
+<p>
+John "Jack" Leary, a mild-mannered newspaper man with a fierce competitive spirit who rose from copy boy to executive editor of the Times Union, died Saturday at home in Myrtle Beach, S.C. He was 87.
+<p>
+Up until the last weeks of his life, he continued to participate in his retirement hobbies -- painting and writing. He died of cancer after a brief illness.
+<p>
+Leary, who had a dry sense of humor and oversaw a large staff of reporters and editors, led the paper through turbulent times with the Dan O'Connell Democratic political machine in Albany County. Story after story was written of alleged corruption and wheeling and dealing in Albany City Hall and county government. The newspaper was seen as the enemy by the ward leaders and committee people who worked for O'Connell, and Leary was their nemesis in the 1960s and '70s.
+<p>
+Born Nov. 10, 1923, in Poughkeepsie, Leary joined the Times Union as a copy boy in the 1940s and worked his way up to reporter, section editor, managing editor and executive editor. He retired at age 55 in 1978 after nearly 35 years and entered a new phase of his life that included traveling, living up and down the Eastern seaboard, and spending a summer on his boat on Lake Champlain with his wife, Mary, a retired schoolteacher.
+<p>
+The Learys met at the University at Albany where Jack Leary was taking courses while employed at the Times Union. He had attended Ohio State University, Columbia School of Journalism and received a degree from Empire State College in Albany.
+<p>
+The Learys, who were married for 65 years, raised two sons and two daughters at their home in Altamont. After Leary retired, the couple eventually moved into the Stockade neighborhood of Schenectady.
+<p>
+He took up painting and had a studio in his home there, his daughter, Bridget Sommerville, said Tuesday.
+<p>
+"He continued to paint up until very recently, and he would paint the places where they lived, in Florida, in Virginia and up and down the East Coast," Sommerville said. "If they vacationed in Maine, he would paint in Maine. He left quite a collection."
+<p>
+Her father could have sold his work, "he was that good," his daughter said. The paintings are hanging all over the walls of the Myrtle Beach home, she said.
+<p>
+More recently, Leary turned to writing and self-published six books on Irish history.
+<p>
+"He never stopped working," Sommerville said. "He went right into taking classes, and then painting and writing books. It was hard to catch him on the telephone because he was always busy with a project."
+<p>
+In addition to his wife and daughter, Leary is survived by another daughter, Sharon Leary of Cleveland; two sons, Sean Leary of Pflugerville, Texas, and Brion Leary of Raleigh, N.C.; nine grandchildren; and two great-grandchildren.
+<p>
+A memorial service is planned for a later date.
+
+</div>
+<div>
+<b>Times Union Obituary for Mary P Leary</b>
+<p>
+Published October 10, 2015<br>
+Albany Times-Union<br>
+<i>Reprinted with permission of the <a href="http://www.timesunion.com/">Albany
+ Times-Union</a></i>
+<div class="obit">
+<img src="files/images/maryPLeary.jpg" title="Mary P Leary" alt="Mary P Leary" />
+Leary, Mary P. WINCHESTER, Va. Mary Patricia Leary, 90, of Winchester, died Tuesday, October 6, 2015, in a local nursing home. Mrs. Leary was born May 6, 1925, in Troy, daughter of the late Joseph Feehan and Gertrude Curran Feehan. She was an English teacher. She was a member of many book clubs and was an accomplished poet and short story writer and editor. She loved family gatherings and parties. Her husband, John J. Leary, preceded her in death. Surviving are two daughters, Brigid Sommerville and her husband, William, of Winchester and Sharon Leary and her husband, David Henry, of Cleveland Heights, Ohio; two sons, Sean Leary and his wife, Dana, of Pflugerville, Texas and Brion Leary and his wife, Altha, of Raleigh, N.C.; sister, Sister Marilyn Feehan of Latham; nine grandchildren, Sean Bonney, Erica Garrity, Jennifer O'Connell, Sage Okamoto, Hailey Okamoto, Deirdre Leary, Jacob Leary, Matthew Leary and Marilyn Leary; and eleven great-grandchildren. Services will be private. In lieu of flowers, memorial contributions may be made to Blue Ridge Hospice, 333 W. Cork St., Winchester, VA 22601. Arrangements are being handled by Enders & Shirley Funeral Home, Berryville, Va. To send condolences online, please visit endersandshirley.com.
+</div>
+</div>
+
+   <div class="footer">
+    <br />
+    <a href="mailto:admin@johnjleary.com" ">Email webmaster</a> 
+   </div>
+ </div> <!-- content -->
+</div> <!-- container -->
+
+</body>
+</html>
